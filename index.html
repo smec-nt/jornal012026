@@ -1,0 +1,933 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jornal: Ler é Bom – Edição nº 01 | Novo Triunfo</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800;900&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --navy:  #002776;
+    --blue:  #1A7FC4;
+    --gold:  #F5A520;
+    --cream: #FAFAF6;
+    --ink:   #1A2535;
+    --gray:  #5A6472;
+    --light: #E8F2FA;
+    --red:   #C0392B;
+    --green: #1E7B4B;
+  }
+
+  body {
+    background: #D0C8B8;
+    font-family: 'Roboto', Arial, sans-serif;
+    color: var(--ink);
+    font-size: 17px;
+    line-height: 1.65;
+  }
+
+  .jornal {
+    max-width: 960px;
+    margin: 24px auto;
+    background: var(--cream);
+    box-shadow: 0 8px 40px rgba(0,0,0,0.35);
+  }
+
+  /* ── MASTHEAD ── */
+  .masthead { background: var(--navy); position: relative; }
+
+  .masthead-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 24px 10px;
+    border-bottom: 3px solid var(--gold);
+  }
+
+  .masthead-logo {
+    height: 52px;
+    object-fit: contain;
+    /* garante que o PNG transparente não mostre artefatos */
+    background: transparent;
+  }
+
+  .masthead-meta {
+    text-align: right;
+    color: rgba(255,255,255,0.75);
+    font-family: 'Roboto', sans-serif;
+    font-size: 13px;
+    letter-spacing: 0.04em;
+  }
+  .masthead-meta span { display: block; }
+
+  /* ── BANDA FOTO ── */
+  .photo-band { width: 100%; height: 200px; overflow: hidden; position: relative; }
+  .photo-band img { width: 100%; height: 100%; object-fit: cover; object-position: center 40%; display: block; }
+  .photo-band-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(to bottom,
+      rgba(0,39,118,0.55) 0%,
+      rgba(0,39,118,0.15) 50%,
+      rgba(0,39,118,0.70) 100%);
+  }
+
+  /* ── TÍTULO ── */
+  .title-banner {
+    background: var(--navy);
+    padding: 18px 24px 14px;
+    text-align: center;
+    border-top: 5px solid var(--gold);
+    position: relative;
+  }
+  .gold-bar-left  { position: absolute; left:0; top:0; bottom:0; width:14px; background: var(--gold); }
+  .gold-bar-right { position: absolute; right:0; top:0; bottom:0; width:14px; background: var(--gold); }
+
+  .jornal-titulo {
+    font-family: 'Poppins', sans-serif;
+    font-size: 56px; font-weight: 900; color: #FFF;
+    letter-spacing: 0.04em; text-transform: uppercase;
+    line-height: 1; 
+  }
+  .jornal-subtitulo {
+    font-family: 'Poppins', sans-serif;
+    font-size: 13px; font-weight: 600;
+    letter-spacing: 0.12em; color: var(--gold);
+    text-transform: uppercase; margin-top: 6px;
+  }
+  .edicao-line {
+    font-family: 'Roboto', sans-serif;
+    font-size: 13px; color: rgba(255,255,255,0.65);
+    letter-spacing: 0.08em; margin-top: 4px;
+  }
+
+  .rule-double { height: 6px; background: var(--navy); border-top: 2px solid var(--gold); }
+
+  /* ── MANCHETE ── */
+  .manchete-wrapper { padding: 22px 28px 18px; border-bottom: 2px solid var(--navy); }
+  .manchete-label { font-family:'Poppins',sans-serif; font-size:10px; font-weight:700; letter-spacing:0.2em; color:var(--blue); text-transform:uppercase; margin-bottom:6px; }
+  .manchete-headline { font-family:'Poppins',sans-serif; font-size:32px; font-weight:700; color:var(--navy); line-height:1.25; margin-bottom:12px; border-bottom:3px solid var(--gold); padding-bottom:10px; }
+  .manchete-lede { font-family:'Roboto',sans-serif; font-size:16px; line-height:1.7; color:var(--ink); column-count:2; column-gap:28px; column-rule:1px solid #C5C0B5; text-align:justify; }
+
+  /* ── GRIDS ── */
+  .grid-2       { display:grid; grid-template-columns:1fr 1fr; gap:0; border-bottom:2px solid var(--navy); }
+  .grid-3       { display:grid; grid-template-columns:1fr 1fr 1fr; gap:0; border-bottom:2px solid var(--navy); }
+  .grid-2-wide  { display:grid; grid-template-columns:2fr 1fr; gap:0; border-bottom:2px solid var(--navy); }
+  .coluna       { padding:20px 22px; border-right:1px solid #BDB8AE; }
+  .coluna:last-child { border-right:none; }
+
+  /* ── SEÇÃO HEADER ── */
+  .secao-header { background:var(--navy); padding:10px 28px; display:flex; align-items:center; gap:10px; border-left:8px solid var(--gold); }
+  .secao-numero { font-family:'Poppins',sans-serif; font-size:12px; font-weight:700; letter-spacing:0.2em; color:var(--gold); text-transform:uppercase; }
+  .secao-titulo { font-family:'Poppins',sans-serif; font-size:22px; font-weight:700; color:white; text-transform:uppercase; letter-spacing:0.06em; }
+
+  /* ── ARTIGO ── */
+  .art-titulo    { font-family:'Poppins',sans-serif; font-size:18px; font-weight:700; color:var(--navy); line-height:1.3; margin-bottom:8px; padding-bottom:8px; border-bottom:2px solid var(--gold); }
+  .art-subtitulo { font-family:'Poppins',sans-serif; font-size:11px; font-weight:600; color:var(--blue); letter-spacing:0.12em; text-transform:uppercase; margin-bottom:4px; }
+  .art-texto     { font-family:'Roboto',sans-serif; font-size:15.5px; line-height:1.75; color:var(--ink); text-align:justify; }
+  .art-texto + .art-texto { margin-top:10px; }
+
+  /* ── LISTAS ── */
+  .lista-tematica { margin:10px 0; padding-left:0; list-style:none; }
+  .lista-tematica li { font-family:'Roboto',sans-serif; font-size:15px; color:var(--ink); padding:5px 0 5px 20px; position:relative; }
+  .lista-tematica li::before { content:'▸'; position:absolute; left:0; color:var(--blue); }
+  .lista-label { font-family:'Poppins',sans-serif; font-size:14px; font-weight:700; color:var(--navy); margin:12px 0 5px; text-transform:uppercase; letter-spacing:0.06em; }
+
+  /* ── CAIXAS ── */
+  .caixa-atencao   { background:#FDECEA; border-left:4px solid var(--red); padding:12px 14px; margin:12px 0; }
+  .caixa-atencao p { font-family:'Roboto',sans-serif; font-size:15px; color:#7B1A14; line-height:1.55; }
+  .caixa-atencao strong { color:var(--red); text-transform:uppercase; font-size:11px; letter-spacing:0.1em; }
+
+  .caixa-curiosidade       { background:var(--light); border:1px solid #A8CCE8; border-top:3px solid var(--blue); padding:12px 14px; margin:12px 0; border-radius:2px; }
+  .caixa-curiosidade-titulo{ font-family:'Poppins',sans-serif; font-size:13px; font-weight:700; color:var(--navy); text-transform:uppercase; letter-spacing:0.06em; margin-bottom:6px; }
+  .caixa-curiosidade p     { font-family:'Roboto',sans-serif; font-size:15px; color:var(--navy); line-height:1.6; }
+
+  .caixa-verde { background:#EBF7F0; border-left:4px solid var(--green); padding:12px 14px; margin:12px 0; font-family:'Roboto',sans-serif; font-size:12px; color:#145235; }
+  .caixa-exemplo { background:#F0F4FF; border:1px dashed #6B8CDD; border-radius:4px; padding:10px 14px; margin:8px 0; }
+  .caixa-exemplo strong { font-family:'Poppins',sans-serif; font-size:11px; font-weight:700; color:var(--navy); text-transform:uppercase; letter-spacing:0.08em; display:block; margin-bottom:3px; }
+  .caixa-exemplo p { font-family:'Roboto',sans-serif; font-size:14px; color:#2C3E7A; font-style:italic; }
+
+  .sabia-box    { background:var(--navy); color:white; padding:16px 18px; border-radius:2px; }
+  .sabia-titulo { font-family:'Poppins',sans-serif; font-size:16px; font-weight:700; color:var(--gold); text-transform:uppercase; letter-spacing:0.08em; margin-bottom:8px; }
+  .sabia-texto  { font-family:'Roboto',sans-serif; font-size:15px; line-height:1.65; color:rgba(255,255,255,0.88); }
+
+  .quote-destaque { font-family:'Poppins',sans-serif; font-size:17px; font-style:italic; color:var(--navy); line-height:1.4; border-left:4px solid var(--gold); padding:10px 16px; margin:14px 0; background:rgba(245,165,32,0.07); }
+
+  .enigma-box    { background:#F5F0FF; border:1px solid #9B6EDD; border-top:3px solid #6C3FC4; padding:14px 16px; margin:10px 0; }
+  .enigma-titulo { font-family:'Poppins',sans-serif; font-size:15px; font-weight:700; color:#4A2A8A; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:6px; }
+  .enigma-texto  { font-family:'Roboto',sans-serif; font-size:15px; color:#2D1A5E; line-height:1.7; }
+  .resposta-box  { background:#E8F7F0; border:1px solid #6ABFA0; border-radius:3px; padding:8px 12px; margin:8px 0; font-family:'Roboto',sans-serif; font-size:15px; color:var(--green); }
+
+  .disciplina-item { border-left:3px solid var(--blue); padding:6px 10px; background:white; margin-bottom:6px; }
+  .disciplina-nome { font-family:'Poppins',sans-serif; font-size:14px; font-weight:700; color:var(--navy); text-transform:uppercase; letter-spacing:0.04em; margin-bottom:2px; }
+  .disciplina-desc { font-family:'Roboto',sans-serif; font-size:14px; color:var(--gray); }
+
+  /* ── ATIVIDADES ── */
+  .kids-header { background:linear-gradient(135deg,#1A7FC4 0%,#002776 100%); padding:16px 28px; display:flex; align-items:center; gap:14px; }
+  .kids-badge  { background:var(--gold); color:var(--navy); font-family:'Poppins',sans-serif; font-size:13px; font-weight:800; letter-spacing:0.12em; text-transform:uppercase; padding:4px 12px; border-radius:2px; }
+  .kids-titulo { font-family:'Poppins',sans-serif; font-size:22px; font-weight:700; color:white; }
+  .kids-card-titulo { font-family:'Poppins',sans-serif; font-size:16px; font-weight:800; color:var(--navy); text-transform:uppercase; letter-spacing:0.05em; margin-bottom:10px; display:flex; align-items:center; gap:8px; }
+
+  /* Tabs */
+  .tab-nav { display:flex; border-bottom:2px solid var(--navy); background:#F0EDE6; }
+  .tab-btn  { flex:1; padding:11px 8px; border:none; background:transparent; font-family:'Poppins',sans-serif; font-size:14px; font-weight:700; color:var(--gray); text-transform:uppercase; letter-spacing:0.04em; cursor:pointer; border-bottom:3px solid transparent; margin-bottom:-2px; transition:all 0.2s; }
+  .tab-btn:hover { color:var(--navy); background:rgba(0,39,118,0.05); }
+  .tab-btn.ativo { color:var(--navy); border-bottom-color:var(--gold); background:var(--cream); }
+
+  .tab-painel       { display:none; padding:20px 24px; background:var(--cream); }
+  .tab-painel.ativo { display:block; animation:fadeIn 0.25s ease; }
+
+  @keyframes fadeIn { from { opacity:0; transform:translateY(4px) } to { opacity:1; transform:none } }
+  @keyframes popIn  { from { opacity:0; transform:translate(-50%,-50%) scale(0.4) } to { opacity:1; transform:translate(-50%,-50%) scale(1) } }
+
+  /* Anagrama */
+  .anagrama-wrapper { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin:10px 0; }
+  .anagrama-card { background:white; border:2px solid #D0C8B8; border-radius:6px; padding:12px; transition:border-color 0.2s; }
+  .anagrama-card:focus-within { border-color:var(--blue); box-shadow:0 0 0 3px rgba(26,127,196,0.15); }
+  .anagrama-scrambled { font-family:'Poppins',sans-serif; font-size:17px; font-weight:800; color:var(--navy); letter-spacing:0.14em; margin-bottom:8px; }
+  .anagrama-input { width:100%; border:none; border-bottom:2px dashed #BDB8AE; background:transparent; font-family:'Poppins',sans-serif; font-size:16px; font-weight:700; color:var(--ink); padding:5px 0; outline:none; text-transform:uppercase; letter-spacing:0.1em; transition:border-color 0.2s; }
+  .anagrama-input:focus { border-bottom-color:var(--blue); }
+  .anagrama-input.correto { border-bottom-color:var(--green); color:var(--green); }
+  .anagrama-input.errado  { border-bottom-color:var(--red); }
+  .anagrama-hint { font-family:'Roboto',sans-serif; font-size:13px; color:var(--gray); margin-top:5px; font-style:italic; }
+  .anagrama-hint.visivel { color:var(--green); font-style:normal; font-weight:700; }
+
+  /* Botões */
+  .btn-acao { background:var(--navy); color:white; border:none; border-radius:4px; font-family:'Poppins',sans-serif; font-size:15px; font-weight:700; letter-spacing:0.06em; text-transform:uppercase; padding:9px 20px; cursor:pointer; transition:background 0.2s, transform 0.1s; display:inline-flex; align-items:center; gap:6px; }
+  .btn-acao:hover  { background:var(--blue); }
+  .btn-acao:active { transform:scale(0.97); }
+  .btn-acao.gold   { background:var(--gold); color:var(--navy); }
+  .btn-acao.gold:hover { background:#D4900A; color:white; }
+
+  .resultado-anagrama { margin-top:10px; font-family:'Roboto',sans-serif; font-size:15px; font-weight:700; min-height:28px; text-align:center; border-radius:4px; padding:6px; }
+  .resultado-anagrama.acerto { background:#EBF7F0; color:var(--green); }
+  .resultado-anagrama.erro   { background:#FDECEA; color:var(--red); }
+
+  /* Criação */
+  .field-label { font-family:'Poppins',sans-serif; font-size:14px; font-weight:700; color:var(--navy); text-transform:uppercase; letter-spacing:0.05em; display:block; margin-bottom:4px; }
+  .field-input { width:100%; border:2px solid #D0C8B8; border-radius:4px; padding:8px 12px; font-family:'Roboto',sans-serif; font-size:15px; color:var(--ink); outline:none; transition:border-color 0.2s; }
+  .field-input:focus { border-color:var(--blue); }
+
+  .criacao-box { background:white; border:2px dashed #BDB8AE; border-radius:6px; padding:14px; margin:10px 0; transition:border-color 0.2s, border-style 0.2s; }
+  .criacao-box:focus-within { border-color:var(--blue); border-style:solid; }
+  .criacao-textarea { width:100%; min-height:100px; border:none; background:transparent; font-family:'Roboto',sans-serif; font-size:15.5px; color:var(--ink); line-height:1.8; outline:none; resize:vertical; }
+  .criacao-textarea::placeholder { color:#B0A898; font-style:italic; }
+  .contador-chars { font-family:'Roboto',sans-serif; font-size:12px; color:var(--gray); text-align:right; margin-top:4px; }
+
+  /* Preview */
+  .preview-card { display:none; margin-top:16px; background:white; border:2px solid var(--gold); border-radius:6px; padding:16px; }
+  .preview-badge { font-family:'Poppins',sans-serif; font-size:10px; font-weight:700; color:var(--gold); text-transform:uppercase; letter-spacing:0.15em; margin-bottom:4px; }
+  .preview-nome  { font-family:'Poppins',sans-serif; font-size:13px; font-weight:700; color:var(--navy); margin-bottom:6px; }
+  .preview-texto { font-family:'Roboto',sans-serif; font-size:15px; color:var(--ink); line-height:1.7; white-space:pre-wrap; }
+
+  /* Aventura */
+  .aventura-tabs { display:flex; gap:4px; margin-bottom:10px; background:#E8E4DC; border-radius:6px; padding:4px; }
+  .aventura-tab  { flex:1; background:transparent; border:none; border-radius:4px; font-family:'Poppins',sans-serif; font-size:13px; font-weight:700; color:var(--gray); text-transform:uppercase; letter-spacing:0.04em; padding:8px 4px; cursor:pointer; transition:all 0.2s; }
+  .aventura-tab.ativo { background:var(--navy); color:white; }
+  .aventura-painel       { display:none; }
+  .aventura-painel.ativo { display:block; animation:fadeIn 0.25s ease; }
+  .aventura-hint { font-family:'Roboto',sans-serif; font-size:15px; color:var(--gray); margin-bottom:8px; }
+
+  /* Canvas */
+  .canvas-wrapper { border:2px solid #BDB8AE; border-radius:6px; overflow:hidden; background:white; cursor:crosshair; touch-action:none; }
+  .canvas-wrapper canvas { display:block; width:100%; }
+  .canvas-toolbar { display:flex; align-items:center; gap:6px; padding:8px 10px; background:#F5F2EC; border-top:1px solid #D0C8B8; flex-wrap:wrap; }
+  .canvas-color { width:22px; height:22px; border-radius:50%; border:2px solid transparent; cursor:pointer; transition:transform 0.15s, border-color 0.15s; flex-shrink:0; }
+  .canvas-color:hover { transform:scale(1.2); }
+  .canvas-color.ativo { border-color:var(--ink) !important; transform:scale(1.15); }
+  .canvas-size { font-family:'Roboto',sans-serif; font-size:13px; color:var(--gray); margin-left:6px; display:flex; align-items:center; gap:4px; }
+  .canvas-size input[type=range] { width:70px; accent-color:var(--navy); cursor:pointer; }
+  .btn-canvas { background:white; border:1.5px solid #BDB8AE; border-radius:4px; font-family:'Roboto',sans-serif; font-size:13px; color:var(--ink); padding:5px 12px; cursor:pointer; transition:background 0.15s; margin-left:auto; }
+  .btn-canvas:hover { background:#E8E4DC; }
+
+  /* Rodapé */
+  .rodape { background:var(--navy); padding:18px 28px; display:flex; align-items:center; justify-content:space-between; border-top:4px solid var(--gold); gap:16px; }
+  .rodape-logo { height:44px; object-fit:contain; background:transparent; }
+  .rodape-texto { font-family:'Roboto',sans-serif; font-size:13px; color:rgba(255,255,255,0.6); text-align:center; letter-spacing:0.08em; }
+  .rodape-texto strong { display:block; color:rgba(255,255,255,0.9); font-size:14px; margin-bottom:2px; }
+  .rodape-info { width:200px; text-align:right; color:rgba(255,255,255,0.55); font-family:'Roboto',sans-serif; font-size:12px; letter-spacing:0.05em; line-height:1.7; }
+
+  .fio-ouro  { height:3px; background:var(--gold); margin:14px 0; }
+  .fio-tenue { height:1px; background:#C5C0B5; margin:10px 0; }
+  .btn-row   { display:flex; gap:8px; flex-wrap:wrap; margin-top:12px; }
+
+  @media (max-width:700px) {
+    .grid-2, .grid-3, .grid-2-wide { grid-template-columns:1fr; }
+    .manchete-lede { column-count:1; }
+    .jornal-titulo { font-size:34px; }
+    .anagrama-wrapper { grid-template-columns:1fr; }
+    .tab-btn { font-size:10px; padding:9px 4px; }
+    .rodape  { flex-direction:column; text-align:center; }
+    .rodape-info { width:auto; text-align:center; }
+  }
+</style>
+</head>
+<body>
+<article class="jornal">
+
+  <!-- ── MASTHEAD ── -->
+  <header class="masthead">
+    <div class="masthead-top">
+      <img class="masthead-logo" src="logo_branca.png" alt="Secretaria de Educação e Cultura – Prefeitura de Novo Triunfo">
+      <div class="masthead-meta">
+        <span>Rede Municipal de Ensino</span>
+        <span>Novo Triunfo – Bahia</span>
+        <span>Projeto de Leitura Escolar</span>
+      </div>
+    </div>
+    <div class="photo-band">
+      <img src="fundo.jpg" alt="Vista aérea – Pedra Branca de Novo Triunfo">
+      <div class="photo-band-overlay"></div>
+    </div>
+    <div class="title-banner">
+      <div class="gold-bar-left"></div>
+      <div class="gold-bar-right"></div>
+      <div class="jornal-titulo">Jornal: Ler é Bom</div>
+      <div class="jornal-subtitulo">Uma ação do Projeto de Leitura da Rede Municipal de Novo Triunfo</div>
+      <div class="edicao-line">Edição nº 01 &nbsp;·&nbsp; Maio de 2026</div>
+    </div>
+  </header>
+
+  <div class="rule-double"></div>
+
+  <!-- ── MANCHETE ── -->
+  <section class="manchete-wrapper">
+    <div class="manchete-label">▶ Tema da Edição</div>
+    <h1 class="manchete-headline">Inteligência Artificial: ferramenta para apoiar o ensino, não substituir o professor</h1>
+    <p class="manchete-lede">
+      A Inteligência Artificial (IA) já está presente no cotidiano de todos: celulares, pesquisas na internet, vídeos,
+      aplicativos e assistentes virtuais. Na educação, ela pode ajudar professores a planejar aulas, criar atividades,
+      adaptar conteúdos e tornar a aprendizagem mais dinâmica. Quando utilizada com intencionalidade pedagógica,
+      equilíbrio e responsabilidade, a IA se torna uma aliada poderosa para a inovação — sem jamais substituir o papel
+      essencial do educador como mediador das aprendizagens e das relações humanas.
+    </p>
+  </section>
+
+  <div class="corpo">
+
+    <!-- O QUE A IA FAZ + VOCÊ SABIA -->
+    <div class="grid-2-wide">
+      <div class="coluna">
+        <h2 class="art-titulo">O que a IA pode fazer na escola?</h2>
+        <p class="lista-label">📋 Planejamento de Aulas</p>
+        <ul class="lista-tematica">
+          <li>Criar ideias de atividades pedagógicas</li>
+          <li>Elaborar perguntas e roteiros de estudo</li>
+          <li>Sugerir jogos educativos e dinâmicas</li>
+          <li>Adaptar textos para diferentes níveis</li>
+        </ul>
+        <p class="lista-label">🎨 Produção de Materiais</p>
+        <ul class="lista-tematica">
+          <li>Imagens educativas e ilustrações</li>
+          <li>Histórias infantis personalizadas</li>
+          <li>Simulados e questões avaliativas</li>
+          <li>Roteiros de leitura e sequências didáticas</li>
+        </ul>
+        <p class="lista-label">🤝 Inclusão e Apoio</p>
+        <ul class="lista-tematica">
+          <li>Simplificar textos para maior acessibilidade</li>
+          <li>Gerar áudio e recursos multissensoriais</li>
+          <li>Apoiar estudantes com diferentes necessidades</li>
+        </ul>
+        <figure style="margin-top:16px;">
+          <img src="img_logos_ia.jpg" alt="Logos das principais IAs: ChatGPT, Gemini, Copilot, Claude, Meta AI"
+               style="width:100%;border-radius:6px;display:block;">
+          <figcaption style="font-family:'Roboto',sans-serif;font-size:12px;color:var(--gray);margin-top:5px;font-style:italic;">
+            🖼 Imagem gerada pelo ChatGPT · Prompt: logos das principais IAs
+          </figcaption>
+        </figure>
+      </div>
+      <div class="coluna" style="background:#F0F4FA;display:flex;flex-direction:column;gap:14px;">
+        <div class="sabia-box">
+          <div class="sabia-titulo">💡 Você Sabia?</div>
+          <p class="sabia-texto">A IA pode apresentar informações imprecisas ou gerar imagens com erros. <strong>Todo conteúdo produzido pela IA deve ser revisado pelo professor antes do uso.</strong></p>
+        </div>
+        <div class="caixa-atencao">
+          <p><strong>⚠ Atenção:</strong> A IA pode errar. Verifique sempre as informações e use o senso crítico ao avaliar o material gerado.</p>
+        </div>
+        <div class="caixa-verde">
+          <strong style="font-family:'Poppins',sans-serif;font-size:11px;font-weight:700;color:var(--green);text-transform:uppercase;letter-spacing:0.1em;display:block;margin-bottom:4px;">Lembre-se:</strong>
+          "Tecnologia não substitui vínculo, escuta e mediação pedagógica."
+        </div>
+      </div>
+    </div>
+
+    <!-- SEÇÃO 1: ED. INFANTIL -->
+    <div class="secao-header">
+      <div>
+        <div class="secao-numero">Seção 1</div>
+        <div class="secao-titulo">Educação Infantil — 0 a 5 anos</div>
+      </div>
+    </div>
+    <div class="grid-3">
+      <div class="coluna" style="grid-column:1/3;">
+        <div class="art-subtitulo">Reflexão Pedagógica</div>
+        <h3 class="art-titulo">O uso da IA na Educação Infantil</h3>
+        <p class="art-texto">O uso da IA na Educação Infantil precisa ser compreendido como ferramenta de apoio ao trabalho pedagógico — nunca como substituição do professor. Nessa etapa, o vínculo afetivo, as interações, o brincar e as experiências concretas continuam sendo elementos centrais para o desenvolvimento das crianças.</p>
+        <p class="art-texto">Os professores podem utilizar a IA para auxiliar na elaboração de planejamentos, histórias infantis, músicas, atividades lúdicas e projetos interdisciplinares. A IA também pode apoiar na construção de relatórios e organização de rotinas.</p>
+        <div class="fio-tenue"></div>
+        <div class="grid-2" style="border:none;margin-top:8px;">
+          <div>
+            <p class="lista-label" style="color:var(--blue);">✅ O que a IA pode fazer:</p>
+            <ul class="lista-tematica">
+              <li>Criar histórias com o nome das crianças</li>
+              <li>Sugerir músicas e brincadeiras</li>
+              <li>Organizar rotinas pedagógicas</li>
+              <li>Gerar imagens para ilustrar aulas</li>
+            </ul>
+          </div>
+          <div>
+            <p class="lista-label" style="color:var(--red);">🚫 O que a IA não substitui:</p>
+            <ul class="lista-tematica">
+              <li>O abraço e o cuidado do professor</li>
+              <li>Brincar juntos no pátio</li>
+              <li>A escuta atenta e o vínculo afetivo</li>
+              <li>As emoções do dia a dia</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="coluna" style="background:#FFFBF0;">
+        <div class="caixa-curiosidade" style="margin-top:0;">
+          <div class="caixa-curiosidade-titulo">🤖 Para as Crianças</div>
+          <p>A IA é como um robô que sabe muitas coisas — mas ele não sente fome, não ri de verdade e não te dá colo!</p>
+        </div>
+        <div class="caixa-curiosidade" style="background:#FFF8F0;border-color:#F5A520;border-top-color:#F5A520;margin-top:8px;">
+          <div class="caixa-curiosidade-titulo" style="color:#7B5C00;">🌟 Curiosidade!</div>
+          <p style="color:#5C4200;">O robô pode escrever histórias, mas quem as conta com animação és tu e o teu professor!</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- SEÇÃO 2: ANOS INICIAIS -->
+    <div class="secao-header" style="border-left-color:#1E8BC3;">
+      <div>
+        <div class="secao-numero">Seção 2</div>
+        <div class="secao-titulo">Anos Iniciais — 1º ao 5º Ano</div>
+      </div>
+    </div>
+    <div class="grid-2-wide">
+      <div class="coluna">
+        <div class="art-subtitulo">Alfabetização e Letramento</div>
+        <h3 class="art-titulo">A IA nos Anos Iniciais do Ensino Fundamental</h3>
+        <p class="art-texto">A IA pode ser importante ferramenta de apoio, auxiliando professores na elaboração de atividades, planejamentos e recursos dinâmicos. Pode contribuir para a personalização das aprendizagens, respeitando os diferentes ritmos e necessidades dos estudantes.</p>
+        <p class="art-texto">No processo de alfabetização e letramento, a IA pode favorecer a criação de propostas lúdicas, histórias, jogos educativos e atividades interativas. É fundamental que o uso aconteça de forma ética, crítica e com intencionalidade pedagógica.</p>
+        <div class="quote-destaque">"A tecnologia não substitui o professor, que continua sendo o mediador das aprendizagens e das interações em sala de aula."</div>
+      </div>
+      <div class="coluna" style="background:#F5F7FA;">
+        <div class="sabia-box" style="background:linear-gradient(135deg,#1E7B4B,#145235);">
+          <div class="sabia-titulo" style="color:#90EFC0;">🧠 Você Sabia?</div>
+          <p class="sabia-texto">Uma IA é capaz de "ler" milhões de textos em poucos segundos. Mas ela não consegue sentir emoção, rir ou chorar com o final de um livro. Essa é uma superpotência exclusiva do nosso cérebro humano!</p>
+        </div>
+        <div class="enigma-box" style="margin-top:14px;">
+          <div class="enigma-titulo">🧩 Desafio de Lógica</div>
+          <p class="enigma-texto">Três amigos — Ana, Bruno e Carla — fizeram uma corrida.<br>• Ana chegou <strong>antes</strong> de Bruno.<br>• Carla <strong>não foi</strong> a última.<br><br><strong>Quem ficou em 2º lugar?</strong></p>
+          <div class="resposta-box">✅ <strong>Carla</strong> — Bruno foi o último, logo Carla ficou em segundo.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SEÇÃO 3: ANOS FINAIS -->
+    <div class="secao-header" style="border-left-color:var(--gold);background:linear-gradient(90deg,#1A2535,#002776);">
+      <div>
+        <div class="secao-numero">Seção 3</div>
+        <div class="secao-titulo">Anos Finais — 6º ao 9º Ano</div>
+      </div>
+    </div>
+    <div class="grid-2">
+      <div class="coluna">
+        <div class="art-subtitulo">Autonomia e Pensamento Crítico</div>
+        <h3 class="art-titulo">Uso da IA nos Anos Finais</h3>
+        <p class="art-texto">Nos Anos Finais, a IA torna as aulas mais dinâmicas e investigativas. O mais importante é ensinar os estudantes a usar a tecnologia com responsabilidade, análise crítica e autoria intelectual.</p>
+        <div class="fio-ouro"></div>
+        <p class="lista-label">⚖ Educação Digital e Ética</p>
+        <ul class="lista-tematica">
+          <li>Verificar informações e combater fake news</li>
+          <li>Uso consciente e responsável da tecnologia</li>
+          <li>Respeito aos direitos autorais</li>
+          <li>Proteção de dados pessoais</li>
+        </ul>
+      </div>
+      <div class="coluna">
+        <h3 class="art-titulo" style="font-size:17px;">Por Componente Curricular</h3>
+        <div class="disciplina-item"><div class="disciplina-nome">Língua Portuguesa</div><div class="disciplina-desc">Organizar ideias, revisar ortografia, criar títulos.</div></div>
+        <div class="disciplina-item"><div class="disciplina-nome">Matemática</div><div class="disciplina-desc">Problemas contextualizados, explicações passo a passo.</div></div>
+        <div class="disciplina-item"><div class="disciplina-nome">Ciências</div><div class="disciplina-desc">Formular hipóteses, criar perguntas científicas.</div></div>
+        <div class="disciplina-item"><div class="disciplina-nome">História e Geografia</div><div class="disciplina-desc">Linhas do tempo, comparação de períodos e mapas.</div></div>
+        <div class="disciplina-item" style="border-left-color:var(--gold);"><div class="disciplina-nome" style="color:var(--gold);">Arte e Projetos</div><div class="disciplina-desc">Cartazes, ilustrações, maquetes e exposições.</div></div>
+      </div>
+    </div>
+
+    <!-- ── ATIVIDADES INTERATIVAS ── -->
+    <div class="kids-header">
+      <div class="kids-badge">✏️ Interativo</div>
+      <div class="kids-titulo">Atividades — Faça Você Mesmo!</div>
+    </div>
+
+    <nav class="tab-nav">
+      <button class="tab-btn ativo" onclick="trocarTab('anagrama',this)">🤖 Robô Confuso</button>
+      <button class="tab-btn" onclick="trocarTab('quadrinhos',this)">📖 Quadrinhos & Criação</button>
+      <button class="tab-btn" onclick="trocarTab('aventura',this)">📝 Aventura</button>
+      <button class="tab-btn" onclick="trocarTab('desenho',this)">🎨 Desenho</button>
+      <button class="tab-btn" onclick="trocarTab('7erros',this)">🔍 7 Erros</button>
+    </nav>
+
+    <!-- TAB 1: ANAGRAMA -->
+    <div id="tab-anagrama" class="tab-painel ativo">
+      <div class="kids-card-titulo"><span>🤖</span> Desafio do Robô Confuso!</div>
+      <p class="art-texto" style="font-size:15.5px;margin-bottom:14px;">Uma IA embaralhou palavras importantes sobre educação! <strong>Desembaralhe cada uma e digite a resposta:</strong></p>
+      <div class="anagrama-wrapper" id="anagrama-grid"></div>
+      <div class="btn-row">
+        <button class="btn-acao" onclick="verificarAnagramas()">✔ Verificar</button>
+        <button class="btn-acao gold" onclick="resetarAnagramas()">↺ Tentar de novo</button>
+      </div>
+      <div class="resultado-anagrama" id="resultado-anagrama"></div>
+    </div>
+
+    <!-- TAB 2: QUADRINHOS + CRIAÇÃO (unificados) -->
+    <div id="tab-quadrinhos" class="tab-painel">
+
+      <!-- Quadrinhos -->
+      <div class="kids-card-titulo"><span>📖</span> Complete a História!</div>
+      <p class="art-texto" style="font-size:15.5px;margin-bottom:14px;">
+        Leia os quadrinhos e depois use o espaço abaixo para <strong>inventar o final</strong>!
+        Lembre-se: a IA pode escrever — mas a imaginação é sua! 🚀
+      </p>
+      <figure style="text-align:center;margin-bottom:6px;">
+        <img src="img_quadrinhos.jpg" alt="Quadrinhos: Complete a História com o Robô"
+             style="max-width:360px;width:100%;border-radius:8px;border:2px solid var(--gold);display:inline-block;">
+        <figcaption style="font-family:'Roboto',sans-serif;font-size:12px;color:var(--gray);margin-top:6px;font-style:italic;">
+          🖼 Gerada pelo Copilot &nbsp;·&nbsp;
+          <strong style="color:var(--red);">⚠ Atenção:</strong> no 2º quadrinho o texto correto é: <em>"Pergunta: O que você acha que vai acontecer no futuro com a tecnologia?"</em>
+        </figcaption>
+      </figure>
+
+      <div class="fio-ouro" style="margin:18px 0;"></div>
+
+      <!-- Criação integrada -->
+      <div class="kids-card-titulo"><span>✍️</span> Agora é a sua vez — Escreva o Final!</div>
+      <p class="art-texto" style="font-size:15.5px;margin-bottom:12px;">
+        Use o espaço abaixo para escrever <strong>como você acha que a história termina</strong>. Pode ser uma frase, um parágrafo ou uma poesia!
+      </p>
+      <label class="field-label" for="nome-criacao">📌 Seu Nome:</label>
+      <input id="nome-criacao" class="field-input" type="text" placeholder="Digite seu nome aqui..." style="margin-bottom:10px;">
+      <div class="criacao-box">
+        <textarea id="texto-criacao" class="criacao-textarea"
+          placeholder="Era assim que a história terminou na minha imaginação..." maxlength="600"
+          oninput="document.getElementById('contador').textContent=this.value.length+' / 600'"></textarea>
+        <div class="contador-chars" id="contador">0 / 600</div>
+      </div>
+      <div class="btn-row">
+        <button class="btn-acao" onclick="salvarCriacao()">💾 Salvar criação</button>
+        <button class="btn-acao gold" onclick="limparCriacao()">🗑 Limpar</button>
+      </div>
+      <div class="preview-card" id="preview-criacao">
+        <div class="preview-badge">🌟 Criação salva — pronta para entregar ao professor!</div>
+        <div class="preview-nome" id="preview-nome"></div>
+        <div class="preview-texto" id="preview-texto"></div>
+      </div>
+    </div>
+
+    <!-- TAB 3: AVENTURA -->
+    <div id="tab-aventura" class="tab-painel">
+      <div class="kids-card-titulo"><span>📝</span> Minha Aventura Inesquecível!</div>
+      <p class="art-texto" style="font-size:15.5px;margin-bottom:12px;">Pense em uma aventura — real ou imaginária — e escreva em três partes:</p>
+      <label class="field-label" for="titulo-aventura">✨ Título da história:</label>
+      <input id="titulo-aventura" class="field-input" type="text" placeholder="Ex.: A Grande Descoberta do Rio..." style="font-family:'Poppins',sans-serif;font-size:16px;font-weight:700;margin-bottom:10px;">
+      <div class="aventura-tabs">
+        <button class="aventura-tab ativo" onclick="trocarAventura('inicio',this)">🌅 Início</button>
+        <button class="aventura-tab" onclick="trocarAventura('meio',this)">⚡ Meio</button>
+        <button class="aventura-tab" onclick="trocarAventura('fim',this)">🏁 Fim</button>
+      </div>
+      <div id="av-inicio" class="aventura-painel ativo">
+        <p class="aventura-hint"><strong>Início:</strong> Apresente os personagens e o lugar onde tudo acontece.</p>
+        <div class="criacao-box"><textarea id="av-texto-inicio" class="criacao-textarea" placeholder="Era uma vez..." maxlength="400" oninput="atualCont('av-cont-inicio',this,400)"></textarea><div class="contador-chars" id="av-cont-inicio">0 / 400</div></div>
+      </div>
+      <div id="av-meio" class="aventura-painel">
+        <p class="aventura-hint"><strong>Meio:</strong> Conte o que aconteceu de emocionante ou inesperado.</p>
+        <div class="criacao-box"><textarea id="av-texto-meio" class="criacao-textarea" placeholder="De repente..." maxlength="400" oninput="atualCont('av-cont-meio',this,400)"></textarea><div class="contador-chars" id="av-cont-meio">0 / 400</div></div>
+      </div>
+      <div id="av-fim" class="aventura-painel">
+        <p class="aventura-hint"><strong>Fim:</strong> Explique como a aventura terminou e o que você aprendeu.</p>
+        <div class="criacao-box"><textarea id="av-texto-fim" class="criacao-textarea" placeholder="No final..." maxlength="400" oninput="atualCont('av-cont-fim',this,400)"></textarea><div class="contador-chars" id="av-cont-fim">0 / 400</div></div>
+      </div>
+      <div class="btn-row">
+        <button class="btn-acao" onclick="verHistoria()">📖 Ver história completa</button>
+        <button class="btn-acao gold" onclick="limparAventura()">🗑 Recomeçar</button>
+      </div>
+      <div id="historia-completa" style="display:none;margin-top:14px;background:white;border:2px solid var(--navy);border-radius:6px;padding:18px;">
+        <div id="hc-titulo" style="font-family:'Poppins',sans-serif;font-size:20px;font-weight:700;color:var(--navy);text-align:center;margin-bottom:12px;border-bottom:2px solid var(--gold);padding-bottom:8px;"></div>
+        <div id="hc-corpo" style="font-family:'Roboto',sans-serif;font-size:15.5px;color:var(--ink);line-height:1.75;white-space:pre-wrap;"></div>
+      </div>
+    </div>
+
+    <!-- TAB 4: CANVAS -->
+    <div id="tab-desenho" class="tab-painel">
+      <div class="kids-card-titulo"><span>🎨</span> Desenhe e Pinte!</div>
+      <p class="art-texto" style="font-size:15.5px;margin-bottom:12px;">Imagine o seu <strong>"dia perfeito"</strong> e desenhe aqui. Use as cores, ajuste o pincel e crie sua obra!</p>
+      <div class="canvas-wrapper">
+        <canvas id="canvas-desenho" width="900" height="320"></canvas>
+        <div class="canvas-toolbar">
+          <div id="paleta-cores" style="display:flex;gap:6px;flex-wrap:wrap;"></div>
+          <div class="canvas-size">
+            Pincel:
+            <input type="range" id="tamanho-pincel" min="2" max="30" value="6" oninput="document.getElementById('val-pincel').textContent=this.value">
+            <span id="val-pincel">6</span>px
+          </div>
+          <button class="btn-canvas" id="btn-borracha" onclick="toggleBorracha()">🧹 Borracha</button>
+          <button class="btn-canvas" onclick="limparCanvas()">🗑 Limpar</button>
+        </div>
+      </div>
+      <p style="font-family:'Roboto',sans-serif;font-size:13px;color:var(--gray);margin-top:8px;text-align:center;font-style:italic;">
+        💡 Após terminar, peça ao professor para fotografar ou imprimir sua obra!
+      </p>
+    </div>
+
+    <!-- TAB 5: JOGO DOS 7 ERROS (clicável na imagem) -->
+    <div id="tab-7erros" class="tab-painel">
+      <div class="kids-card-titulo"><span>🔍</span> Jogo dos 7 Erros!</div>
+      <p class="art-texto" style="font-size:15.5px;margin-bottom:6px;">
+        Encontre as <strong>7 diferenças</strong> entre as duas cenas. <strong>Clique diretamente na imagem</strong> para marcar onde você encontrou! 👆
+      </p>
+
+      <!-- Contador -->
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;flex-wrap:wrap;gap:8px;">
+        <div id="erros-contador" style="font-family:'Poppins',sans-serif;font-size:16px;font-weight:700;color:var(--navy);">
+          🎯 0 / 7 erros marcados
+        </div>
+        <button class="btn-acao gold" onclick="limparMarcacoes()" style="padding:7px 16px;font-size:13px;">
+          ↺ Limpar marcações
+        </button>
+      </div>
+
+      <!-- Imagem clicável -->
+      <div id="erros-wrapper" style="position:relative;display:inline-block;width:100%;cursor:crosshair;border-radius:8px;overflow:hidden;border:2px solid var(--navy);">
+        <img id="img-7erros" src="img_7erros.jpg"
+             alt="Jogo dos 7 erros — parquinho"
+             style="width:100%;display:block;"
+             ondragstart="return false;">
+        <!-- marcadores injetados via JS aqui -->
+      </div>
+
+      <div class="resultado-anagrama" id="resultado-erros" style="margin-top:12px;font-size:16px;"></div>
+
+      <p style="font-family:'Roboto',sans-serif;font-size:13px;color:var(--gray);margin-top:8px;font-style:italic;text-align:center;">
+        💡 Clique em um marcador já colocado para removê-lo
+      </p>
+    </div>
+
+  </div><!-- fim .corpo -->
+
+  <!-- ── RODAPÉ ── -->
+  <footer class="rodape">
+    <img class="rodape-logo" src="logo_branca.png" alt="Secretaria de Educação e Cultura">
+    <div class="rodape-texto">
+      <strong>Jornal: Ler é Bom — Edição nº 01 · Maio de 2026</strong>
+      Projeto de Leitura da Rede Municipal de Ensino de Novo Triunfo – Bahia<br>
+      Secretaria Municipal de Educação e Cultura · Secretário Henrique Oliveira Gomes
+    </div>
+    <div class="rodape-info"></div>
+  </footer>
+
+</article>
+
+<script>
+// ── TABS PRINCIPAIS ──
+function trocarTab(id, btn) {
+  document.querySelectorAll('.tab-painel').forEach(p => p.classList.remove('ativo'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('ativo'));
+  document.getElementById('tab-' + id).classList.add('ativo');
+  btn.classList.add('ativo');
+  if (id === 'desenho') iniciarCanvas();
+  if (id === '7erros') iniciar7Erros();
+}
+
+// ── ANAGRAMAS ──
+const palavras = [
+  { embaralhado:'A I O C S E', correto:'ESCOLA',  dica:'Lugar onde aprendemos 🏫' },
+  { embaralhado:'N A S I N E', correto:'ENSINA',  dica:'O que o professor faz 📚' },
+  { embaralhado:'B O R Ô',     correto:'ROBÔ',    dica:'Máquina inteligente 🤖' },
+  { embaralhado:'V I R O L',   correto:'LIVRO',   dica:'Melhor amigo do leitor 📖' },
+];
+
+function renderAnagramas() {
+  const grid = document.getElementById('anagrama-grid');
+  grid.innerHTML = '';
+  palavras.forEach((p, i) => {
+    grid.innerHTML += `
+      <div class="anagrama-card">
+        <div class="anagrama-scrambled">${p.embaralhado}</div>
+        <input class="anagrama-input" id="ag-${i}" type="text" placeholder="Sua resposta…" maxlength="10"
+               oninput="this.value=this.value.toUpperCase().replace(/[^A-ZÁÉÍÓÚÃÕÂÊÔ]/g,'')"
+               onkeydown="if(event.key==='Enter')verificarAnagramas()">
+        <div class="anagrama-hint" id="hint-${i}">${p.dica}</div>
+      </div>`;
+  });
+}
+
+function verificarAnagramas() {
+  let acertos = 0;
+  palavras.forEach((p, i) => {
+    const inp  = document.getElementById('ag-' + i);
+    const hint = document.getElementById('hint-' + i);
+    const val  = inp.value.trim().toUpperCase();
+    if (val === p.correto) {
+      inp.classList.add('correto'); inp.classList.remove('errado');
+      hint.textContent = '✅ ' + p.correto + ' — ' + p.dica;
+      hint.classList.add('visivel'); acertos++;
+    } else if (val === '') {
+      inp.classList.remove('correto','errado');
+    } else {
+      inp.classList.add('errado'); inp.classList.remove('correto');
+      hint.textContent = '❌ Tente de novo! Dica: ' + p.dica;
+      hint.classList.add('visivel');
+    }
+  });
+  const r = document.getElementById('resultado-anagrama');
+  if (acertos === palavras.length) {
+    r.textContent = '🎉 Parabéns! Você acertou todas as ' + palavras.length + ' palavras!';
+    r.className = 'resultado-anagrama acerto';
+  } else {
+    r.textContent = acertos + ' de ' + palavras.length + ' corretas. Continue tentando!';
+    r.className = 'resultado-anagrama erro';
+  }
+}
+
+function resetarAnagramas() {
+  renderAnagramas();
+  const r = document.getElementById('resultado-anagrama');
+  r.textContent = ''; r.className = 'resultado-anagrama';
+}
+
+renderAnagramas();
+
+// ── CRIAÇÃO ──
+function salvarCriacao() {
+  const nome  = document.getElementById('nome-criacao').value.trim();
+  const texto = document.getElementById('texto-criacao').value.trim();
+  if (!texto) { alert('Escreva algo antes de salvar! ✏️'); return; }
+  document.getElementById('preview-nome').textContent  = nome ? '✍️ ' + nome : '✍️ Aluno(a)';
+  document.getElementById('preview-texto').textContent = texto;
+  const el = document.getElementById('preview-criacao');
+  el.style.display = 'block';
+  el.scrollIntoView({ behavior:'smooth', block:'nearest' });
+}
+
+function limparCriacao() {
+  document.getElementById('nome-criacao').value  = '';
+  document.getElementById('texto-criacao').value = '';
+  document.getElementById('preview-criacao').style.display = 'none';
+  document.getElementById('contador').textContent = '0 / 600';
+}
+
+// ── AVENTURA ──
+function atualCont(id, el, max) {
+  document.getElementById(id).textContent = el.value.length + ' / ' + max;
+}
+
+function trocarAventura(id, btn) {
+  document.querySelectorAll('.aventura-painel').forEach(p => p.classList.remove('ativo'));
+  document.querySelectorAll('.aventura-tab').forEach(b => b.classList.remove('ativo'));
+  document.getElementById('av-' + id).classList.add('ativo');
+  btn.classList.add('ativo');
+}
+
+function verHistoria() {
+  const titulo = document.getElementById('titulo-aventura').value.trim() || 'Minha Aventura Inesquecível';
+  const ini  = document.getElementById('av-texto-inicio').value.trim();
+  const meio = document.getElementById('av-texto-meio').value.trim();
+  const fim  = document.getElementById('av-texto-fim').value.trim();
+  if (!ini && !meio && !fim) { alert('Escreva pelo menos uma parte! 📝'); return; }
+  document.getElementById('hc-titulo').textContent = titulo;
+  document.getElementById('hc-corpo').textContent  = [ini, meio, fim].filter(Boolean).join('\n\n');
+  const hc = document.getElementById('historia-completa');
+  hc.style.display = 'block';
+  hc.scrollIntoView({ behavior:'smooth', block:'nearest' });
+}
+
+function limparAventura() {
+  ['inicio','meio','fim'].forEach(p => {
+    document.getElementById('av-texto-' + p).value = '';
+    document.getElementById('av-cont-' + p).textContent = '0 / 400';
+  });
+  document.getElementById('titulo-aventura').value = '';
+  document.getElementById('historia-completa').style.display = 'none';
+}
+
+// ── 7 ERROS — CLIQUE NA IMAGEM ──
+let marcacoes = [];
+const MAX_ERROS = 7;
+
+function iniciar7Erros() {
+  const wrapper = document.getElementById('erros-wrapper');
+  if (wrapper._ok) return;
+  wrapper._ok = true;
+  wrapper.addEventListener('click', function(e) {
+    // Se clicou em um marcador existente, remove-o
+    if (e.target.classList.contains('marcador-erro')) return;
+
+    if (marcacoes.length >= MAX_ERROS) {
+      const r = document.getElementById('resultado-erros');
+      r.textContent = '⚠ Você já marcou 7 erros! Clique em um marcador para removê-lo.';
+      r.className = 'resultado-anagrama erro';
+      return;
+    }
+
+    const rect = wrapper.getBoundingClientRect();
+    const xPct = ((e.clientX - rect.left) / rect.width)  * 100;
+    const yPct = ((e.clientY - rect.top)  / rect.height) * 100;
+
+    const id = Date.now();
+    marcacoes.push({ id, xPct, yPct });
+    renderMarcador(id, xPct, yPct);
+    atualizarContador7();
+  });
+}
+
+function renderMarcador(id, xPct, yPct) {
+  const wrapper = document.getElementById('erros-wrapper');
+  const num = marcacoes.findIndex(m => m.id === id) + 1;
+
+  const pin = document.createElement('div');
+  pin.className = 'marcador-erro';
+  pin.dataset.id = id;
+  pin.textContent = num;
+  pin.style.cssText = `
+    position:absolute;
+    left:${xPct}%;
+    top:${yPct}%;
+    transform:translate(-50%,-50%);
+    width:34px; height:34px;
+    border-radius:50%;
+    background:var(--gold);
+    border:3px solid var(--navy);
+    color:var(--navy);
+    font-family:'Poppins',sans-serif;
+    font-size:14px;
+    font-weight:800;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    cursor:pointer;
+    box-shadow:0 2px 8px rgba(0,0,0,0.4);
+    z-index:10;
+    transition:transform 0.15s, background 0.15s;
+    animation: popIn 0.2s ease;
+    pointer-events:auto;
+  `;
+  pin.title = 'Clique para remover';
+
+  pin.addEventListener('click', function(e) {
+    e.stopPropagation();
+    removerMarcador(id);
+  });
+
+  pin.addEventListener('mouseenter', () => { pin.style.transform = 'translate(-50%,-50%) scale(1.2)'; pin.style.background = '#FFD700'; });
+  pin.addEventListener('mouseleave', () => { pin.style.transform = 'translate(-50%,-50%) scale(1)';   pin.style.background = 'var(--gold)'; });
+
+  wrapper.appendChild(pin);
+}
+
+function removerMarcador(id) {
+  marcacoes = marcacoes.filter(m => m.id !== id);
+  // Remove o pin do DOM
+  const wrapper = document.getElementById('erros-wrapper');
+  wrapper.querySelectorAll('.marcador-erro').forEach(el => el.remove());
+  // Re-renderiza todos (para renumerar)
+  marcacoes.forEach(m => renderMarcador(m.id, m.xPct, m.yPct));
+  atualizarContador7();
+}
+
+function atualizarContador7() {
+  const n = marcacoes.length;
+  document.getElementById('erros-contador').textContent = `🎯 ${n} / ${MAX_ERROS} erros marcados`;
+  const r = document.getElementById('resultado-erros');
+  if (n === MAX_ERROS) {
+    r.textContent = '🎉 Você marcou os 7 erros! Mostre ao seu professor para conferir!';
+    r.className = 'resultado-anagrama acerto';
+  } else if (n > 0) {
+    r.textContent = `Continue procurando! Faltam ${MAX_ERROS - n} erro${MAX_ERROS - n > 1 ? 's' : ''}.`;
+    r.className = 'resultado-anagrama';
+    r.style.background = '#F0F4FA';
+    r.style.color = 'var(--navy)';
+  } else {
+    r.textContent = '';
+    r.className = 'resultado-anagrama';
+  }
+}
+
+function limparMarcacoes() {
+  marcacoes = [];
+  const wrapper = document.getElementById('erros-wrapper');
+  if (wrapper) wrapper.querySelectorAll('.marcador-erro').forEach(el => el.remove());
+  atualizarContador7();
+}
+
+const coresPaleta = ['#1A2535','#002776','#1A7FC4','#E74C3C','#E67E22','#F5A520','#27AE60','#8E44AD','#ECF0F1','#FFFFFF','#F39C12','#16A085'];
+let desenhando = false, borrachaAtiva = false, corAtual = '#1A2535';
+
+function iniciarCanvas() {
+  const canvas = document.getElementById('canvas-desenho');
+  if (canvas._ok) return;
+  canvas._ok = true;
+
+  const paleta = document.getElementById('paleta-cores');
+  coresPaleta.forEach(c => {
+    const d = document.createElement('div');
+    d.className = 'canvas-color' + (c === corAtual ? ' ativo' : '');
+    d.style.cssText = `background:${c};${c==='#FFFFFF'||c==='#ECF0F1'?'border-color:#BDB8AE;':''}`;
+    d.title = c;
+    d.onclick = () => {
+      corAtual = c; borrachaAtiva = false;
+      document.querySelectorAll('.canvas-color').forEach(el => el.classList.remove('ativo'));
+      d.classList.add('ativo');
+      document.getElementById('btn-borracha').style.background = 'white';
+    };
+    paleta.appendChild(d);
+  });
+
+  const ctx = canvas.getContext('2d');
+  ctx.fillStyle = '#FFFFFF'; ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+  function pos(e) {
+    const r = canvas.getBoundingClientRect();
+    const sx = canvas.width / r.width, sy = canvas.height / r.height;
+    const s = e.touches ? e.touches[0] : e;
+    return { x:(s.clientX - r.left)*sx, y:(s.clientY - r.top)*sy };
+  }
+
+  canvas.addEventListener('mousedown',  e => { desenhando=true; const p=pos(e); ctx.beginPath(); ctx.moveTo(p.x,p.y); });
+  canvas.addEventListener('mousemove',  e => { if(!desenhando) return; draw(ctx, pos(e)); });
+  canvas.addEventListener('mouseup',    () => { desenhando=false; ctx.beginPath(); });
+  canvas.addEventListener('mouseleave', () => { desenhando=false; ctx.beginPath(); });
+  canvas.addEventListener('touchstart', e => { e.preventDefault(); desenhando=true; const p=pos(e); ctx.beginPath(); ctx.moveTo(p.x,p.y); }, {passive:false});
+  canvas.addEventListener('touchmove',  e => { e.preventDefault(); if(!desenhando) return; draw(ctx, pos(e)); }, {passive:false});
+  canvas.addEventListener('touchend',   () => { desenhando=false; ctx.beginPath(); });
+}
+
+function draw(ctx, p) {
+  const tam = parseInt(document.getElementById('tamanho-pincel').value);
+  ctx.lineWidth   = borrachaAtiva ? tam*4 : tam;
+  ctx.lineCap     = 'round'; ctx.lineJoin = 'round';
+  ctx.strokeStyle = borrachaAtiva ? '#FFFFFF' : corAtual;
+  ctx.lineTo(p.x, p.y); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(p.x, p.y);
+}
+
+function toggleBorracha() {
+  borrachaAtiva = !borrachaAtiva;
+  const btn = document.getElementById('btn-borracha');
+  btn.style.background = borrachaAtiva ? '#FDECEA' : 'white';
+  btn.textContent = borrachaAtiva ? '✏️ Desenhar' : '🧹 Borracha';
+  if (borrachaAtiva) document.querySelectorAll('.canvas-color').forEach(el => el.classList.remove('ativo'));
+}
+
+function limparCanvas() {
+  const c = document.getElementById('canvas-desenho');
+  c.getContext('2d').fillStyle = '#FFFFFF';
+  c.getContext('2d').fillRect(0,0,c.width,c.height);
+}
+</script>
+</body>
+</html>
